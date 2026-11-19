@@ -142,6 +142,9 @@ h2{font-size:clamp(28px,3.4vw,38px);letter-spacing:-.8px;margin:0 0 10px;line-he
 .dl code{font:13.5px ui-monospace,Consolas,monospace;color:#cfe3ff}
 .dl a{color:#8cc0ff;text-decoration:none;white-space:nowrap}
 .dl a:hover{text-decoration:underline}
+.download-count{display:block;margin-top:4px;color:var(--muted);font-size:12.5px}
+.site-views{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:16px 0 0}
+.site-views img{height:24px;width:auto}
 .support{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;
   border:1px solid var(--line);border-radius:14px;padding:22px 24px;
   background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.02))}
@@ -324,17 +327,20 @@ footer a:hover{color:#fff}
           <tr>
             <td>Firmware ESP32-S3 (aggiornamento OTA)</td>
             <td><code>h5-IT-&lt;data&gt;-v&lt;versione&gt;.bin</code></td>
-            <td><a href="https://github.com/merletti/NanoEls-H5/releases/latest">Scarica .bin</a></td>
+            <td><a href="https://github.com/merletti/NanoEls-H5/releases/latest">Scarica .bin</a>
+              <span class="download-count" id="count-firmware" aria-live="polite">Scaricamenti: non disponibili</span></td>
           </tr>
           <tr>
             <td>Interfaccia per il display Nextion</td>
             <td><code>h5_it.tft</code></td>
-            <td><a href="https://github.com/merletti/NanoEls-H5/releases/latest/download/h5_it.tft">Scarica .tft</a></td>
+            <td><a href="https://github.com/merletti/NanoEls-H5/releases/latest/download/h5_it.tft">Scarica .tft</a>
+              <span class="download-count" id="count-tft" aria-live="polite">Scaricamenti: non disponibili</span></td>
           </tr>
           <tr>
             <td>Manuale d'uso</td>
             <td><code>MANUALE_USO.md</code></td>
-            <td><a href="https://github.com/merletti/NanoEls-H5/releases/latest/download/MANUALE_USO.md">Scarica .md</a></td>
+            <td><a href="https://github.com/merletti/NanoEls-H5/releases/latest/download/MANUALE_USO.md">Scarica .md</a>
+              <span class="download-count" id="count-manual" aria-live="polite">Scaricamenti: non disponibili</span></td>
           </tr>
           <tr>
             <td>Sorgenti completi</td>
@@ -345,6 +351,10 @@ footer a:hover{color:#fff}
       </table>
     </div>
     <p class="sub" style="margin:18px 0 0;font-size:14.5px">
+      Gli scaricamenti indicati sono quelli degli allegati dell'ultima release su GitHub,
+      anche quando effettuati direttamente da GitHub. Il conteggio dello ZIP non è disponibile.
+    </p>
+    <p class="sub" style="margin:12px 0 0;font-size:14.5px">
       Come si caricano i file sul controller:
       <a href="https://github.com/merletti/NanoEls-H5/blob/main/MONTAGGIO_TORNIO.md">montaggio e prove</a>.
       Prima di ogni prova togliere l'utensile dal pezzo.
@@ -412,6 +422,49 @@ footer a:hover{color:#fff}
       <a href="https://github.com/merletti/NanoEls-H5/releases/latest">Release</a> ·
       <a href="https://github.com/merletti/NanoEls-H5/blob/main/screen-it/MANUALE_USO.md">Manuale</a></p>
   </div>
+  <div class="wrap">
+    <p class="site-views">
+      <img id="site-views-counter" src="https://hits.sh/merletti.github.io/NanoEls-H5.svg?label=Visualizzazioni&amp;color=2f7cf6"
+           alt="Contatore delle visualizzazioni del sito" referrerpolicy="no-referrer">
+      <span id="site-views-error" hidden>Visualizzazioni non disponibili.</span>
+      <span>Aperture della pagina, non visitatori distinti.</span>
+    </p>
+  </div>
 </footer>
+<script>
+const siteViewsCounter = document.getElementById('site-views-counter');
+const showViewsError = () => {
+  siteViewsCounter.hidden = true;
+  document.getElementById('site-views-error').hidden = false;
+};
+siteViewsCounter.addEventListener('error', showViewsError);
+if (siteViewsCounter.complete && siteViewsCounter.naturalWidth === 0) showViewsError();
+
+const downloadCounts = [
+  ['count-firmware', /^h5-IT-.*\.bin$/i],
+  ['count-tft', /^h5_it\.tft$/i],
+  ['count-manual', /^MANUALE_USO\.md$/i]
+];
+
+fetch('https://api.github.com/repos/merletti/NanoEls-H5/releases/latest', {referrerPolicy: 'no-referrer'})
+  .then(response => {
+    if (!response.ok) throw new Error('Unable to load release data');
+    return response.json();
+  })
+  .then(release => {
+    if (!Array.isArray(release.assets)) throw new Error('Invalid release data');
+    for (const [id, pattern] of downloadCounts) {
+      const asset = release.assets.find(item => typeof item?.name === 'string' && pattern.test(item.name));
+      if (asset && Number.isSafeInteger(asset.download_count) && asset.download_count >= 0) {
+        document.getElementById(id).textContent = `Scaricamenti: ${asset.download_count.toLocaleString('it-IT')}`;
+      }
+    }
+  })
+  .catch(() => {
+    for (const [id] of downloadCounts) {
+      document.getElementById(id).textContent = 'Scaricamenti: non disponibili';
+    }
+  });
+</script>
 </body>
 </html>
