@@ -19,7 +19,7 @@ File principali: [README.md](README.md) (presentazione), [LICENSE](LICENSE)
 2. **Link del progetto originale e donazioni**: il link al progetto originale è
    in [README.md](README.md), sezione *Progetto originale*
    ([kachurovskiy/nanoels — h5](https://github.com/kachurovskiy/nanoels/tree/main/h5));
-   il link «offri un caffè» (PayPal) è nella sezione *Sostieni il progetto*.
+   il link «offri un caffè» (Ko-fi) è nella sezione *Sostieni il progetto*.
    Per cambiarlo basta modificare quell'indirizzo e fare un commit.
 3. **Licenza**: la licenza riporta `NanoEls H5 contributors`; se si vuole nome e
    cognome, modificare [LICENSE](LICENSE).

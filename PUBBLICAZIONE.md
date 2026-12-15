@@ -11,9 +11,9 @@ ricreazione da zero (sezione 4).
 - [x] **Link del progetto originale**: in [README.md](README.md), sezione
       *Progetto originale*, rimanda a `kachurovskiy/nanoels/h5`.
 - [x] **Link «offri un caffè»**: sezione *Sostieni il progetto* di
-      [README.md](README.md), con il profilo PayPal
-      `paypal.com/biz/profile/officinamerletti`. Le donazioni restano
-      facoltative.
+      [README.md](README.md), con la pagina Ko-fi
+      `ko-fi.com/officinamerletti` (pagamenti via PayPal Business). Le
+      donazioni restano facoltative.
 - [ ] **Nome autore**: in [LICENSE](LICENSE) c'è `NanoEls H5 contributors`;
       se vuoi comparire con nome e cognome, aggiornalo (e la config git del repo).
 - [ ] **Screenshot reali**: le immagini del README sono gli sfondi 800×480 del

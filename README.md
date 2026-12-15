@@ -214,8 +214,8 @@ senza funzioni a pagamento.
 
 ## Sostieni il progetto
 
-Se il progetto ti è stato utile, puoi offrirmi un caffè con PayPal:
-[Offri un caffè](https://www.paypal.com/biz/profile/officinamerletti).
+Se il progetto ti è stato utile, puoi offrirmi un caffè su Ko-fi:
+[Offri un caffè](https://ko-fi.com/officinamerletti).
 Le donazioni sono facoltative: nessuna funzione è a pagamento.
 
 ## Crediti
